@@ -69,4 +69,4 @@ and local mode can never accidentally depend on them.
 
 ## License
 
-Internal project — Trans Maldivian Airways IT.
+Personal project.
