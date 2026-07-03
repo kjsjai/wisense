@@ -1,0 +1,25 @@
+# WiSense worker — VPS BullMQ consumer (same build as the API, different entrypoint)
+FROM node:24-alpine AS build
+WORKDIR /repo
+
+COPY package.json ./
+COPY packages/shared/package.json packages/shared/
+COPY apps/api/package.json apps/api/
+RUN npm install --workspaces --include-workspace-root
+RUN npm install -w apps/api prisma@^7 @prisma/client@^7 bullmq@^5 ioredis@^5
+
+COPY packages/shared packages/shared
+COPY apps/api apps/api
+RUN npm run build -w packages/shared
+RUN cd apps/api && npx prisma generate
+RUN npm run build -w apps/api
+
+FROM node:24-alpine
+WORKDIR /repo
+ENV NODE_ENV=production
+COPY --from=build /repo/node_modules ./node_modules
+COPY --from=build /repo/apps/api/node_modules ./apps/api/node_modules
+COPY --from=build /repo/apps/api/dist ./apps/api/dist
+COPY --from=build /repo/packages/shared ./packages/shared
+
+CMD ["node", "apps/api/dist/worker.js"]

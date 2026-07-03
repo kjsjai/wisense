@@ -1,0 +1,34 @@
+# dependencies
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+
+# builds
+dist/
+build/
+apps/web/dev-dist/
+
+# local mock persistence (reseeds from /mocks)
+.data/
+
+# environment — never commit real env files
+.env
+.env.*
+!.env.example
+
+# prisma engines / generated client (VPS build only)
+apps/api/node_modules/.prisma/
+apps/api/generated/
+
+# logs & OS noise
+*.log
+.DS_Store
+Thumbs.db
+
+# editor
+.vscode/
+.idea/
+
+# firmware credentials
+firmware/**/config.h

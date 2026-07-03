@@ -1,0 +1,67 @@
+[
+  {
+    "id": "r_101",
+    "name": "Lobby Occupancy — June 2026",
+    "type": "occupancy-summary",
+    "status": "completed",
+    "createdBy": "u_02",
+    "createdAt": "2026-06-30T10:00:00.000Z",
+    "completedAt": "2026-06-30T10:00:04.000Z",
+    "filters": {
+      "from": "2026-06-01",
+      "to": "2026-06-30",
+      "zoneIds": ["z_lobby"],
+      "deviceTypes": ["esp32"]
+    },
+    "summary": {
+      "avgOccupancy": 5.2,
+      "peakOccupancy": 18,
+      "peakHour": "10:00",
+      "presenceHoursPerDay": 11.4,
+      "anomalies": 2
+    }
+  },
+  {
+    "id": "r_102",
+    "name": "Office Activity — Week 26",
+    "type": "activity-trend",
+    "status": "completed",
+    "createdBy": "u_02",
+    "createdAt": "2026-06-29T08:30:00.000Z",
+    "completedAt": "2026-06-29T08:30:03.000Z",
+    "filters": {
+      "from": "2026-06-22",
+      "to": "2026-06-28",
+      "zoneIds": ["z_open_office"],
+      "deviceTypes": ["esp32", "ap"]
+    },
+    "summary": {
+      "avgMotionScore": 0.34,
+      "busiestDay": "2026-06-24",
+      "quietestDay": "2026-06-27",
+      "trend": "stable",
+      "anomalies": 0
+    }
+  },
+  {
+    "id": "r_103",
+    "name": "After-hours Presence Audit — Server Room",
+    "type": "presence-audit",
+    "status": "completed",
+    "createdBy": "u_01",
+    "createdAt": "2026-06-28T07:15:00.000Z",
+    "completedAt": "2026-06-28T07:15:02.000Z",
+    "filters": {
+      "from": "2026-06-01",
+      "to": "2026-06-27",
+      "zoneIds": ["z_server_room"],
+      "deviceTypes": ["esp32"],
+      "hours": { "from": "20:00", "to": "06:00" }
+    },
+    "summary": {
+      "afterHoursDetections": 7,
+      "flagged": 1,
+      "notes": "One unexplained presence window 2026-06-14 02:10–02:25"
+    }
+  }
+]

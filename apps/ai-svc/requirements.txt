@@ -1,0 +1,8 @@
+# WiSense ai-svc — VPS ONLY. Not installed on local Windows machines.
+fastapi>=0.115
+uvicorn[standard]>=0.32
+pydantic>=2.9
+
+# Optional heavy analytics (uncomment when the endpoints need them):
+# statsmodels>=0.14
+# ortools>=9.11

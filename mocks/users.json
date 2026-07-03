@@ -1,0 +1,35 @@
+[
+  {
+    "id": "u_01",
+    "email": "admin@wisense.local",
+    "name": "System Admin",
+    "role": "admin",
+    "status": "active",
+    "passwordHash": "$2b$10$8On646r72Y0jl9s1DCE95uMS8DvjOxem9mVvegow3GVJoHEfQdQ06",
+    "themePref": "dark",
+    "createdAt": "2026-06-01T08:00:00.000Z",
+    "updatedAt": "2026-06-01T08:00:00.000Z"
+  },
+  {
+    "id": "u_02",
+    "email": "analyst@wisense.local",
+    "name": "Data Analyst",
+    "role": "analyst",
+    "status": "active",
+    "passwordHash": "$2b$10$8On646r72Y0jl9s1DCE95uMS8DvjOxem9mVvegow3GVJoHEfQdQ06",
+    "themePref": "light",
+    "createdAt": "2026-06-01T08:05:00.000Z",
+    "updatedAt": "2026-06-01T08:05:00.000Z"
+  },
+  {
+    "id": "u_03",
+    "email": "viewer@wisense.local",
+    "name": "Report Viewer",
+    "role": "viewer",
+    "status": "active",
+    "passwordHash": "$2b$10$8On646r72Y0jl9s1DCE95uMS8DvjOxem9mVvegow3GVJoHEfQdQ06",
+    "themePref": "light",
+    "createdAt": "2026-06-01T08:10:00.000Z",
+    "updatedAt": "2026-06-01T08:10:00.000Z"
+  }
+]

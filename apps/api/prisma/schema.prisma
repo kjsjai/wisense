@@ -1,0 +1,164 @@
+// WiSense — Prisma 7 schema. VPS ONLY (DATA_MODE=prisma, PostgreSQL 18).
+// Local dev never touches this file: JsonFileStore serves the same
+// DataStore interface. Mirrors docs/data-model.md — keep the two in sync.
+//
+// Generated/migrated ONLY inside infra/docker/Dockerfile.api:
+//   npx prisma generate && npx prisma migrate deploy
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  admin
+  analyst
+  viewer
+}
+
+enum UserStatus {
+  active
+  disabled
+}
+
+enum DeviceType {
+  esp32
+  ap
+  other
+}
+
+enum SensorStatus {
+  online
+  offline
+  degraded
+}
+
+enum ReportType {
+  occupancy_summary
+  activity_trend
+  presence_audit
+}
+
+enum ReportStatus {
+  queued
+  running
+  completed
+  failed
+}
+
+model User {
+  id           String     @id
+  email        String     @unique
+  name         String
+  role         Role
+  status       UserStatus @default(active)
+  passwordHash String
+  themePref    String     @default("light")
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  sessions     Session[]
+  reports      Report[]
+}
+
+model Session {
+  id               String    @id
+  user             User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId           String
+  refreshTokenHash String    @unique
+  expiresAt        DateTime
+  createdAt        DateTime  @default(now())
+  revokedAt        DateTime?
+
+  @@index([userId])
+}
+
+model Site {
+  id       String @id
+  name     String
+  timezone String
+  zones    Zone[]
+}
+
+model Zone {
+  id      String       @id
+  site    Site         @relation(fields: [siteId], references: [id])
+  siteId  String
+  name    String
+  floor   String
+  areaSqm Float
+  sensors SensorNode[]
+  events  SensingEvent[]
+}
+
+model SensorNode {
+  id          String        @id
+  zone        Zone          @relation(fields: [zoneId], references: [id])
+  zoneId      String
+  name        String
+  deviceType  DeviceType
+  firmware    String
+  status      SensorStatus  @default(online)
+  installedAt DateTime
+  events      SensingEvent[]
+}
+
+model SensingEvent {
+  id            String     @id
+  sensor        SensorNode @relation(fields: [sensorId], references: [id])
+  sensorId      String
+  zone          Zone       @relation(fields: [zoneId], references: [id])
+  zoneId        String
+  ts            DateTime
+  presence      Boolean
+  motionScore   Float
+  deviceCount   Int
+  signalQuality Float
+  anomaly       Boolean    @default(false)
+
+  // High-write table — retention job deletes rows older than
+  // SystemConfig.eventRetentionDays. Consider TimescaleDB later if needed.
+  @@index([zoneId, ts])
+  @@index([sensorId, ts])
+  @@index([ts])
+}
+
+model Report {
+  id          String       @id
+  name        String
+  type        ReportType
+  status      ReportStatus @default(queued)
+  createdBy   User         @relation(fields: [createdById], references: [id])
+  createdById String
+  createdAt   DateTime     @default(now())
+  completedAt DateTime?
+  filters     Json
+  summary     Json?
+  csv         String?      // export payload; move to object storage if large
+  error       String?
+
+  @@index([createdById, createdAt])
+}
+
+model SystemConfig {
+  // Single-row table (id always "singleton").
+  id                   String  @id @default("singleton")
+  eventRetentionDays   Int     @default(90)
+  detectionSensitivity Float   @default(0.5)
+  aiServiceEnabled     Boolean @default(true)
+}
+
+model AuditLog {
+  id      String   @id
+  ts      DateTime @default(now())
+  actorId String
+  action  String
+  target  String?
+  detail  String?
+
+  @@index([ts])
+  @@index([actorId])
+}

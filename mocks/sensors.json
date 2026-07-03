@@ -1,0 +1,22 @@
+{
+  "sites": [
+    { "id": "s_hq", "name": "Headquarters", "timezone": "Indian/Maldives" }
+  ],
+  "zones": [
+    { "id": "z_lobby", "siteId": "s_hq", "name": "Lobby", "floor": "G", "areaSqm": 120 },
+    { "id": "z_open_office", "siteId": "s_hq", "name": "Open Office", "floor": "1", "areaSqm": 300 },
+    { "id": "z_meeting_a", "siteId": "s_hq", "name": "Meeting Room A", "floor": "1", "areaSqm": 25 },
+    { "id": "z_server_room", "siteId": "s_hq", "name": "Server Room", "floor": "B1", "areaSqm": 40 },
+    { "id": "z_cafeteria", "siteId": "s_hq", "name": "Cafeteria", "floor": "2", "areaSqm": 180 }
+  ],
+  "sensors": [
+    { "id": "sn_001", "zoneId": "z_lobby", "name": "Lobby North", "deviceType": "esp32", "firmware": "1.4.2", "status": "online", "installedAt": "2026-05-10T09:00:00.000Z" },
+    { "id": "sn_002", "zoneId": "z_lobby", "name": "Lobby South", "deviceType": "esp32", "firmware": "1.4.2", "status": "online", "installedAt": "2026-05-10T09:30:00.000Z" },
+    { "id": "sn_003", "zoneId": "z_open_office", "name": "Office East", "deviceType": "esp32", "firmware": "1.4.2", "status": "online", "installedAt": "2026-05-11T10:00:00.000Z" },
+    { "id": "sn_004", "zoneId": "z_open_office", "name": "Office West", "deviceType": "ap", "firmware": "n/a", "status": "online", "installedAt": "2026-05-11T10:15:00.000Z" },
+    { "id": "sn_005", "zoneId": "z_meeting_a", "name": "Meeting A Ceiling", "deviceType": "esp32", "firmware": "1.4.1", "status": "online", "installedAt": "2026-05-12T14:00:00.000Z" },
+    { "id": "sn_006", "zoneId": "z_server_room", "name": "Server Room Door", "deviceType": "esp32", "firmware": "1.4.2", "status": "online", "installedAt": "2026-05-12T15:00:00.000Z" },
+    { "id": "sn_007", "zoneId": "z_cafeteria", "name": "Cafeteria Center", "deviceType": "esp32", "firmware": "1.4.2", "status": "offline", "installedAt": "2026-05-13T11:00:00.000Z" },
+    { "id": "sn_008", "zoneId": "z_cafeteria", "name": "Cafeteria Entrance", "deviceType": "ap", "firmware": "n/a", "status": "online", "installedAt": "2026-05-13T11:30:00.000Z" }
+  ]
+}

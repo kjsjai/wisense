@@ -1,0 +1,22 @@
+# WiSense web — build-only image; the dist output is published into the
+# shared `web-dist` volume that Nginx serves (see docker-compose.yml).
+FROM node:24-alpine AS build
+WORKDIR /repo
+
+ARG VITE_API_BASE_URL=/api
+ENV VITE_API_BASE_URL=$VITE_API_BASE_URL
+
+COPY package.json ./
+COPY packages/shared/package.json packages/shared/
+COPY apps/web/package.json apps/web/
+RUN npm install --workspaces --include-workspace-root
+
+COPY packages/shared packages/shared
+COPY apps/web apps/web
+RUN npm run build -w packages/shared
+RUN npm run build -w apps/web
+
+FROM alpine:3.20
+WORKDIR /app
+COPY --from=build /repo/apps/web/dist ./dist
+# The compose service copies ./dist into the shared volume at start.
